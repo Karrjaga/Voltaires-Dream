@@ -4,6 +4,8 @@ has_branching_missions = {
 		has_mission = vn_asy_assyrian_faith
 		#VN_APL
 		has_mission = vn_apl_renew_blessing
+		#VN_AAN
+		has_mission = vn_aan_georgian_relations
 	}
 }
 
@@ -15,6 +17,7 @@ has_mission_and_key_mismatch = {
 has_any_mission_and_key_mismatch = {
 	OR = {
 		has_mission_and_key_mismatch = { mission = vn_asy_assyrian_faith					key = VN_ASY }
+		has_mission_and_key_mismatch = { mission = vn_aan_georgian_relations				key = VN_ASY }
 	}
 }
 
@@ -63,6 +66,7 @@ can_preview_missions = {
 		tooltip = preview_missions_decision_ct
 		OR = {
 			can_preview_mission_of_key = { key = VN_ASY }
+			can_preview_mission_of_key = { key = VN_AAN }
 		}
 	}
 }
@@ -106,6 +110,14 @@ has_selected_a_branch = {
 				}
 				can_preview_mission_of_key_and_batch = { key = VN_APL batch = $batch$ }
 			}
+			#VN_AAN
+			AND = {
+				OR = {
+					has_country_flag = aan_with_geo_missions
+					has_country_flag = aan_against_geo_missions
+				}
+				can_preview_mission_of_key_and_batch = { key = VN_AAN batch = $batch$ }
+			}
 		}
 	}
 }
@@ -143,6 +155,11 @@ currently_selected_branch_1 = {
 			can_preview_mission_of_key_and_batch = { key = VN_APL batch = $batch$ }
 			has_country_flag = apl_viking_missions
 		}
+		#VN_AAN
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = VN_AAN batch = $batch$ }
+			has_country_flag = aan_with_geo_missions
+		}
 	}
 }
 currently_selected_branch_2 = {
@@ -156,6 +173,11 @@ currently_selected_branch_2 = {
 		AND = {
 			can_preview_mission_of_key_and_batch = { key = VN_APL batch = $batch$ }
 			has_country_flag = apl_frankish_missions
+		}
+		#VN_AAN
+		AND = {
+			can_preview_mission_of_key_and_batch = { key = VN_AAN batch = $batch$ }
+			has_country_flag = aan_against_geo_missions
 		}
 	}
 }

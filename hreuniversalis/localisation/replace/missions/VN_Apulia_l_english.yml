@@ -58,7 +58,6 @@
 
  vn_apl_conquer_egypt_title: "Shores of Egypt"
  vn_apl_conquer_egypt_desc: ""
- FROM_GRANARIES_OF_THE_MEDITERRANEAN: "from §YGranaries of the Mediterranean§! provinces."
 
  vn_apl_apulian_navy_title: "Mediterranean Fleet"
  vn_apl_apulian_navy_desc: ""
@@ -215,6 +214,8 @@
  desc_apl_conquer_corfu_mission: ""
  apl_royal_court: "French Etiquette"
  desc_apl_royal_court: ""
+ apl_conquer_egypt_mission: "Trade with Egypt"
+ desc_apl_conquer_egypt_mission: ""
 
  APULIA_CALABRIA: "Apulia-Calabria"
  APULIA_CALABRIA_ADJ: "Apulian-Calabrian"

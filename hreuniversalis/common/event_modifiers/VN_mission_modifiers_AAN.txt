@@ -19,10 +19,7 @@ aan_conquer_shirvan_mission = {
 	trade_steering = 0.1
 	global_foreign_trade_power = 0.1
 }
-aan_conquer_khazaria_mission = {
-	tolerance_heathen = 1
-	army_tradition_decay = -0.01
-}
+
 aan_raiding_hordes_mission = {
 	prestige_from_land = 0.5
 	cavalry_cost = -0.1
@@ -77,4 +74,12 @@ aan_raid_baghdad_missions = {
 aan_cross_caucasus_mission = {
 	manpower_recovery_speed = 0.15
 	prestige_from_land = 1
+}
+aan_humiliate_the_cumans_mission = {
+	army_tradition_decay = -0.01
+	land_morale = 0.1
+}
+aan_conquer_khazaria_mission = {
+	tolerance_heathen = 1
+	yearly_doom_reduction = 0.15
 }

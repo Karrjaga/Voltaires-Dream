@@ -41,21 +41,11 @@
 # 					}
 # 				}
 # 			}
-# 			# else = {
-# 			# 	OR = {
-# 			# 		num_of_estate_privileges = {
-# 			# 			estate = estate_nobles
-# 			# 			value = 5
-# 			# 		}
-# 			# 		crown_land_share = 40
-# 			# 	}
-# 			# }
-
-
-# 			# has_adm_advisor = yes 
-# 			# has_dip_advisor = yes 
-# 			# has_mil_advisor = yes 
-# 			# crown_land_share = 40
+# 			else = {
+# 			 	has_adm_advisor_2 = yes
+# 				has_dip_advisor_2 = yes
+# 				has_mil_advisor_3 = yes
+# 			}
 # 		}
 # 		effect = {
 # 			if = {
@@ -155,8 +145,9 @@
 # 				limit = {
 # 					has_dlc = "Rights of Man"
 # 				}
-# 				custom_tooltip = hsn_scholar_trait_tt
-# 				set_country_flag = hsn_scholar_trait
+# 				custom_tooltip = vn_increase_trait_chance_scholar
+# 				custom_tooltip = " "
+# 				set_country_flag = SUN_increase_chance_for_scholar_trait_flag
 # 			}
 # 			add_country_modifier = {
 # 				name = "sjk_sponsor_scholarship_mission"
@@ -170,13 +161,36 @@
 # 		required_missions = { vn_sjk_sponsor_scholarship }
 # 		trigger = {
 # 			is_lacking_institutions = no
+# 			is_lacking_institutions = yes
 # 			num_of_owned_provinces_with = {
 # 				value = 15
 # 				has_education_building_trigger = yes
 # 			}
 # 		}
 # 		effect = {
-# 			change_innovativeness = 3
+# 			complex_dynamic_effect = {
+# 				first_custom_tooltip = vn_sjk_found_alnizamiyya.tt
+# 				first_limit = "
+# 					is_lacking_institutions = no
+# 				"
+# 				first_effect = "
+# 					add_innovativeness_or_monarch_power = {
+# 						amount = 5
+# 						adm = 50
+# 						dip = 50
+# 						mil = 50
+# 					}
+# 				"
+# 				second_custom_tooltip = vn_sjk_found_alnizamiyya.tt2
+# 				second_limit = "
+# 					is_lacking_institutions = yes
+# 				"
+# 				second_effect = "
+# 					capital_scope = {
+# 						add_next_institution_embracement = 50
+# 					}
+# 				"
+# 			}
 # 			add_country_modifier = {
 # 				name = sjk_country_center_of_learning_mission
 # 				duration = 9125 

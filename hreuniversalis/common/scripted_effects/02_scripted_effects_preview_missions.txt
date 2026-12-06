@@ -861,6 +861,7 @@ select_current_branch = {
 	custom_tooltip = BYZ_end_preview
 	hidden_effect = { clr_country_flag = has_batch_$batch$_active }
 	if = { limit = { can_preview_mission_of_key_and_batch = { key = VN_ASY batch = $batch$ } } select_current_missions = { key = VN_ASY } }
+	if = { limit = { can_preview_mission_of_key_and_batch = { key = VN_AAN batch = $batch$ } } select_current_missions = { key = VN_AAN } }
 }
 
 clear_all_branching_flags = {
@@ -880,6 +881,13 @@ clear_all_branching_flags = {
 		clr_country_flag = apl_viking_missions
 		clr_country_flag = apl_frankish_missions
 		clr_country_flag = apl_latin_missions
+	}
+	#VN_AAN
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = VN_AAN batch = $batch$ } }
+		clr_preview_loc_branch = { key = VN_AAN batch = $batch$ }
+		clr_country_flag = aan_against_geo_missions
+		clr_country_flag = aan_with_geo_missions
 	}
 }
 
@@ -902,6 +910,13 @@ preview_mission_branch_1 = {
 		set_country_flag = apl_viking_missions
 		custom_tooltip = VN_APL_preview_1
 	}
+	#VN_AAN
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = VN_AAN batch = $batch$ } }
+		set_preview_loc_branch = { key = VN_AAN batch = $batch$ branch = 1 }
+		set_country_flag = aan_with_geo_missions
+		custom_tooltip = VN_AAN_preview_1
+	}
 }
 preview_mission_branch_2 = {
 	#VN_ASY
@@ -917,6 +932,13 @@ preview_mission_branch_2 = {
 		set_preview_loc_branch = { key = VN_APL batch = $batch$ branch = 2 }
 		set_country_flag = apl_frankish_missions
 		custom_tooltip = VN_APL_preview_2
+	}
+	#VN_AAN
+	if = {
+		limit = { can_preview_mission_of_key_and_batch = { key = VN_AAN batch = $batch$ } }
+		set_preview_loc_branch = { key = VN_AAN batch = $batch$ branch = 1 }
+		set_country_flag = aan_against_geo_missions
+		custom_tooltip = VN_AAN_preview_2
 	}
 }
 preview_mission_branch_3 = {
@@ -966,6 +988,7 @@ clear_preview_mission_key = {
 clear_preview_mission_keys_for_batch = {
 	clear_preview_mission_key = { batch = $batch$ key = VN_ASY }
 	clear_preview_mission_key = { batch = $batch$ key = VN_APL }
+	clear_preview_mission_key = { batch = $batch$ key = VN_AAN }
 	clr_country_flag = has_batch_$batch$_active
 }
 
@@ -979,6 +1002,7 @@ clear_mismatching_mission_key = {
 clear_mismatching_mission_keys_for_batch = {
 	clear_mismatching_mission_key = { mission = vn_asy_assyrian_faith					key = VN_ASY batch = $batch$ }
 	clear_mismatching_mission_key = { mission = vn_apl_renew_blessing					key = VN_APL batch = $batch$ }
+	clear_mismatching_mission_key = { mission = vn_aan_georgian_relations				key = VN_AAN batch = $batch$ }
 	clr_country_flag = has_batch_$batch$_active
 	change_variable = {
 		which = can_preview_missions_var

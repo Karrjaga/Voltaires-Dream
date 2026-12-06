@@ -10,31 +10,39 @@
 
 # 	vn_aan_georgian_relations = {
 # 		icon = geo_preventing_collapse
-# 		required_missions = { }
-# 		position = 1
+# 		required_missions = { vn_aan_raiding_hordes }
+# 		position = 2
 		
 # 		provinces_to_highlight = {
-# 			OR = {
-# 				owned_by = TRE
-# 				province_id = 330
-# 			}
+# 			owned_by = GEO
+# 			is_capital = yes
 # 		}
 # 		trigger = {
-# 			OR = {
-# 				AND = {
-# 					alliance_with = GEO
-# 					reverse_has_opinion = {
-# 						who = GEO
-# 						value = 150
+# 			if = {
+# 				limit = {
+# 					exists = GEO
+# 				}
+# 				OR = {
+# 					AND = {
+# 						alliance_with = GEO
+# 						reverse_has_opinion = {
+# 							who = GEO
+# 							value = 150
+# 						}
+# 					}
+# 					GEO = { is_subject_of = ROOT }
+# 					AND = {
+# 						GEO = { has_been_insulted_by_root = yes }
+# 						has_won_war_against = {
+# 							max_years_since = 25
+# 							who = GEO
+# 						}
 # 					}
 # 				}
-# 				GEO = { is_subject_of = ROOT }
-# 				AND = {
-# 					GEO = { has_been_insulted_by_root = yes }
-# 					has_won_war_against = {
-# 						max_years_since = 25
-# 						who = GEO
-# 					}
+# 			}
+# 			else = {
+# 				georgia_region = {
+# 					country_or_non_sovereign_subject_holds = ROOT
 # 				}
 # 			}
 # 		}
@@ -42,62 +50,6 @@
 			
 # 		}
 # 	}
-	
-# }
-
-# vn_aan_missions_1_with_geo = {
-# 	slot = 1
-# 	generic = no
-# 	ai = yes
-# 	has_country_shield = yes
-# 	potential = {
-# 		tag = AAN
-# 		#has_country_flag = aan_with_geo_missions
-# 		NOT = { map_setup = map_setup_random }
-# 	} 
-
-# 	vn_aan_befriend_georgia = {
-# 		provinces_to_highlight = {
-# 			owner = {
-# 				alliance_with = ROOT
-# 				culture_group = caucasian
-# 			}
-# 		}
-		
-# 		trigger = {
-# 			#not_in_mission_preview_mode = { key = HSN2 }
-# 			any_ally = {
-# 				capital_scope = {
-# 					region = georgia_region
-# 				}
-# 				culture_group = caucasian
-# 				has_opinion = {
-# 					who = ROOT
-# 					value = 190
-# 				}
-# 				if = {
-# 					limit = {
-# 						has_dlc = "The Cossacks"
-# 					}
-# 					trust = { who = ROOT value = 80 }
-# 				}
-# 			}
-# 		}
-# 	}
-	
-# }
-
-# vn_aan_mission_1_against_geo = {
-# 	slot = 1
-# 	generic = no
-# 	ai = yes
-# 	has_country_shield = yes
-# 	potential = {
-# 		tag = AAN
-# 		#has_country_flag = aan_against_geo_missions
-# 		NOT = { map_setup = map_setup_random }
-# 	}
-
 # 	vn_aan_cross_caucasus = {
 # 		icon = mission_the_caucasus_rus
 # 		position = 1
@@ -228,6 +180,66 @@
 # 			custom_tooltip = " "
 # 		} 
 # 	}
+# }
+
+# # vn_aan_missions_1_with_geo = {
+# # 	slot = 1
+# # 	generic = no
+# # 	ai = yes
+# # 	has_country_shield = yes
+# # 	potential = {
+# # 		tag = AAN
+# # 		has_country_flag = aan_with_geo_missions
+# # 		NOT = { map_setup = map_setup_random }
+# # 	} 
+
+# # 	vn_aan_befriend_georgia = {
+# # 		icon = geo_preventing_collapse
+# # 		required_missions = { vn_aan_georgian_relations }
+# # 		position = 2
+
+# # 		provinces_to_highlight = {
+# # 			owner = {
+# # 				alliance_with = ROOT
+# # 				culture_group = caucasian
+# # 			}
+# # 		}
+		
+# # 		trigger = {
+# # 			#not_in_mission_preview_mode = { key = HSN2 }
+# # 			any_ally = {
+# # 				capital_scope = {
+# # 					region = georgia_region
+# # 				}
+# # 				culture_group = caucasian
+# # 				has_opinion = {
+# # 					who = ROOT
+# # 					value = 190
+# # 				}
+# # 				if = {
+# # 					limit = {
+# # 						has_dlc = "The Cossacks"
+# # 					}
+# # 					trust = { who = ROOT value = 80 }
+# # 				}
+# # 			}
+# # 		}
+# # 	}
+	
+# # }
+
+# vn_aan_mission_1_against_geo = {
+# 	slot = 1
+# 	generic = no
+# 	ai = yes
+# 	has_country_shield = yes
+# 	potential = {
+# 		tag = AAN
+# 		has_country_flag = aan_against_geo_missions
+# 		NOT = { map_setup = map_setup_random }
+# 	}
+
+
 
 # 	vn_aan_rebuild_colchis = {
 # 		icon = mission_conquer_andhra_bah
@@ -282,93 +294,93 @@
 # 	}
 # }
 
-# vn_aan_missions_1_branching_a = {
-# 	slot = 1
-# 	generic = no
-# 	ai = yes
-# 	potential = {
-# 		normal_or_historical_nations = yes
-# 		tag = AAN
-# 		NOT = { has_country_flag = aan_with_geo_missions }
-# 		NOT = { has_country_flag = aan_against_geo_missions }
-# 	}
-# 	has_country_shield = yes
+# # vn_aan_missions_1_branching_a = {
+# # 	slot = 1
+# # 	generic = no
+# # 	ai = yes
+# # 	potential = {
+# # 		normal_or_historical_nations = yes
+# # 		tag = AAN
+# # 		NOT = { has_country_flag = aan_with_geo_missions }
+# # 		NOT = { has_country_flag = aan_against_geo_missions }
+# # 	}
+# # 	has_country_shield = yes
 
-# 	vn_aan_braching_mission_1 = {
-# 		icon = mission_unknown_mission
-# 		position = 2
-# 		required_missions = {
-# 			vn_aan_georgian_relations
-# 		}
-# 		trigger = {
-# 			custom_trigger_tooltip = {
-# 				tooltip = selectable_mission_trigger_tt
-# 				always = no
-# 			}
-# 		}
-# 		effect = {
-# 			custom_tooltip = selectable_mission_trigger_tt
-# 		}
-# 	}
-# 	vn_aan_braching_mission_2 = {
-# 		icon = mission_unknown_mission
-# 		position = 3
-# 		required_missions = { vn_apl_braching_mission_1 }
-# 		trigger = {
-# 			custom_trigger_tooltip = {
-# 				tooltip = selectable_mission_trigger_tt
-# 				always = no
-# 			}
-# 		}
-# 		effect = {
-# 			custom_tooltip = selectable_mission_trigger_tt
-# 		}
-# 	}
-# }
+# # 	vn_aan_braching_mission_1 = {
+# # 		icon = mission_unknown_mission
+# # 		position = 2
+# # 		required_missions = {
+# # 			vn_aan_georgian_relations
+# # 		}
+# # 		trigger = {
+# # 			custom_trigger_tooltip = {
+# # 				tooltip = selectable_mission_trigger_tt
+# # 				always = no
+# # 			}
+# # 		}
+# # 		effect = {
+# # 			custom_tooltip = selectable_mission_trigger_tt
+# # 		}
+# # 	}
+# # 	vn_aan_braching_mission_2 = {
+# # 		icon = mission_unknown_mission
+# # 		position = 3
+# # 		required_missions = { }
+# # 		trigger = {
+# # 			custom_trigger_tooltip = {
+# # 				tooltip = selectable_mission_trigger_tt
+# # 				always = no
+# # 			}
+# # 		}
+# # 		effect = {
+# # 			custom_tooltip = selectable_mission_trigger_tt
+# # 		}
+# # 	}
+# # }
 
-# vn_aan_missions_1_branching_a = {
-# 	slot = 1
-# 	generic = no
-# 	ai = yes
-# 	potential = {
-# 		normal_or_historical_nations = yes
-# 		tag = AAN
-# 		NOT = { has_country_flag = aan_with_geo_missions }
-# 		NOT = { has_country_flag = aan_against_geo_missions }
-# 	}
-# 	has_country_shield = yes
+# # vn_aan_missions_1_branching_a = {
+# # 	slot = 1
+# # 	generic = no
+# # 	ai = yes
+# # 	potential = {
+# # 		normal_or_historical_nations = yes
+# # 		tag = AAN
+# # 		NOT = { has_country_flag = aan_with_geo_missions }
+# # 		NOT = { has_country_flag = aan_against_geo_missions }
+# # 	}
+# # 	has_country_shield = yes
 
-# 	vn_aan_braching_mission_1 = {
-# 		icon = mission_unknown_mission
-# 		position = 2
-# 		required_missions = {
-# 			vn_aan_georgian_relations
-# 		}
-# 		trigger = {
-# 			custom_trigger_tooltip = {
-# 				tooltip = selectable_mission_trigger_tt
-# 				always = no
-# 			}
-# 		}
-# 		effect = {
-# 			custom_tooltip = selectable_mission_trigger_tt
-# 		}
-# 	}
-# 	vn_aan_braching_mission_2 = {
-# 		icon = mission_unknown_mission
-# 		position = 3
-# 		required_missions = { vn_apl_braching_mission_1 }
-# 		trigger = {
-# 			custom_trigger_tooltip = {
-# 				tooltip = selectable_mission_trigger_tt
-# 				always = no
-# 			}
-# 		}
-# 		effect = {
-# 			custom_tooltip = selectable_mission_trigger_tt
-# 		}
-# 	}
-# }
+# # 	vn_aan_braching_mission_1 = {
+# # 		icon = mission_unknown_mission
+# # 		position = 2
+# # 		required_missions = {
+# # 			vn_aan_georgian_relations
+# # 		}
+# # 		trigger = {
+# # 			custom_trigger_tooltip = {
+# # 				tooltip = selectable_mission_trigger_tt
+# # 				always = no
+# # 			}
+# # 		}
+# # 		effect = {
+# # 			custom_tooltip = selectable_mission_trigger_tt
+# # 		}
+# # 	}
+# # 	vn_aan_braching_mission_2 = {
+# # 		icon = mission_unknown_mission
+# # 		position = 3
+# # 		required_missions = { }
+# # 		trigger = {
+# # 			custom_trigger_tooltip = {
+# # 				tooltip = selectable_mission_trigger_tt
+# # 				always = no
+# # 			}
+# # 		}
+# # 		effect = {
+# # 			custom_tooltip = selectable_mission_trigger_tt
+# # 		}
+# # 	}
+# # }
 
 # vn_aan_missions_2_a = {
 # 	slot = 2
@@ -484,6 +496,69 @@
 # 					duration = 9125
 # 				}
 # 			}
+# 			3751 = {
+# 				if = {
+# 					limit = {
+# 						NOT = { is_core = ROOT }
+# 						NOT = { is_permanent_claim = ROOT }
+# 					}
+# 					add_permanent_claim = ROOT	
+# 				}		
+# 			}
+# 			3750 = {
+# 				if = {
+# 					limit = {
+# 						NOT = { is_core = ROOT }
+# 						NOT = { is_permanent_claim = ROOT }
+# 					}
+# 					add_permanent_claim = ROOT	
+# 				}		
+# 			}
+# 			3743 = {
+# 				if = {
+# 					limit = {
+# 						NOT = { is_core = ROOT }
+# 						NOT = { is_permanent_claim = ROOT }
+# 					}
+# 					add_permanent_claim = ROOT	
+# 				}		
+# 			}
+# 			3752 = {
+# 				if = {
+# 					limit = {
+# 						NOT = { is_core = ROOT }
+# 						NOT = { is_permanent_claim = ROOT }
+# 					}
+# 					add_permanent_claim = ROOT	
+# 				}		
+# 			}
+# 			3756 = {
+# 				if = {
+# 					limit = {
+# 						NOT = { is_core = ROOT }
+# 						NOT = { is_permanent_claim = ROOT }
+# 					}
+# 					add_permanent_claim = ROOT	
+# 				}		
+# 			}
+# 			3749 = {
+# 				if = {
+# 					limit = {
+# 						NOT = { is_core = ROOT }
+# 						NOT = { is_permanent_claim = ROOT }
+# 					}
+# 					add_permanent_claim = ROOT	
+# 				}		
+# 			}
+# 			3208 = {
+# 				if = {
+# 					limit = {
+# 						NOT = { is_core = ROOT }
+# 						NOT = { is_permanent_claim = ROOT }
+# 					}
+# 					add_permanent_claim = ROOT	
+# 				}		
+# 			}
 # 		} 
 # 	}
 
@@ -492,13 +567,60 @@
 # 		position = 3
 # 		required_missions = { vn_aan_conquer_karachay } 
 # 		provinces_to_highlight = {
-			
+# 			OR = {
+# 				province_id = 3751
+# 				province_id = 3750
+# 				province_id = 3743
+# 				province_id = 3752
+# 				province_id = 3756
+# 				province_id = 3749
+# 				province_id = 3208
+# 			}
+# 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 # 		} 
 
-# 		trigger = { } 
+# 		trigger = {
+# 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+# 				value = 5
+# 				OR = {
+# 					province_id = 3751
+# 					province_id = 3750
+# 					province_id = 3743
+# 					province_id = 3752
+# 					province_id = 3756
+# 					province_id = 3749
+# 					province_id = 3208
+# 				}
+# 			}
+# 		} 
 
-# 		effect = {  } 
-# 	}
+# 		effect = {
+# 			if = {
+# 				limit = {
+# 					6220 = { is_empty = yes }
+# 				}
+# 				6220 = {
+# 					add_siberian_construction = 10
+# 				}
+# 			}
+# 			if = {
+# 				limit = {
+# 					3733 = { is_empty = yes }
+# 				}
+# 				3733 = {
+# 					add_siberian_construction = 10
+# 				}
+# 			}
+# 			if = {
+# 				limit = {
+# 					3800 = { is_empty = yes }
+# 				}
+# 				3800 = {
+# 					add_siberian_construction = 10
+# 				}
+# 			}
+# 		} 
+# 	}	
 	
 # }
 # vn_aan_missions_3_a = {
@@ -509,7 +631,7 @@
 # 	potential = { tag = AAN NOT = { map_setup = map_setup_random } } 
 
 # 	vn_aan_conquer_khazaria = {
-# 		icon = mission_principality
+# 		icon = mission_ulug_ulus
 # 		position = 2
 # 		required_missions = {
 # 			vn_aan_raiding_hordes
@@ -532,6 +654,10 @@
 # 		} 
 
 # 		effect = {
+# 			add_country_modifier = {
+# 				name = aan_conquer_khazaria_mission
+# 				duration = 9125
+# 			}
 # 			change_ruler_stat = {
 # 				type = mil
 # 				amount = 1
@@ -540,7 +666,7 @@
 # 	}
 
 # 	vn_aan_humiliate_the_cumans = {
-# 		icon = mission_oirat
+# 		icon = mission_non-western_cavalry_raid
 # 		position = 3
 # 		required_missions = { vn_aan_conquer_khazaria } 
 # 		provinces_to_highlight = {
@@ -577,6 +703,16 @@
 # 		} 
 
 # 		effect = {
+# 			if = {
+# 				limit = {
+# 					uses_doom = yes
+# 				}
+# 				add_doom = -15
+# 			}
+# 			else = {
+# 				add_mil_power = 50
+# 			}
+# 			custom_tooltip = " "
 # 			add_country_modifier = {
 # 				name = aan_humiliate_the_cumans_mission
 # 				duration = 9125
@@ -588,19 +724,73 @@
 # 		icon = mission_control_the_black_sea
 # 		position = 4
 # 		required_missions = { vn_aan_conquer_east_circassia } 
-# 		provinces_to_highlight = {  } 
+# 		provinces_to_highlight = {
+# 			OR = {
+# 				area = adygea_area
+# 				province_id = 3736
+# 				province_id = 3734
+# 				province_id = 3735
+# 				province_id = 3744
+# 				province_id = 3732
+# 				province_id = 3731
+# 				province_id = 3730
+# 				province_id = 3729
+# 			}
+# 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+# 		} 
 
-# 		trigger = {  } 
+# 		trigger = {
+# 			num_of_ports = 1
+# 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+# 				value = 10
+# 				OR = {
+# 					area = adygea_area
+# 					province_id = 3736
+# 					province_id = 3734
+# 					province_id = 3735
+# 					province_id = 3744
+# 					province_id = 3732
+# 					province_id = 3731
+# 					province_id = 3730
+# 					province_id = 3729
+# 				}
+# 			}
+# 		} 
 
 # 		effect = {
 # 			add_accepted_culture_or_dip_power = {
 # 				culture = circassian
 # 			}
+
+# 			if = {
+# 				limit = {
+# 					3801 = { is_empty = yes }
+# 				}
+# 				3801 = {
+# 					add_siberian_construction = 10
+# 				}
+# 			}
+# 			if = {
+# 				limit = {
+# 					3802 = { is_empty = yes }
+# 				}
+# 				3802 = {
+# 					add_siberian_construction = 10
+# 				}
+# 			}
+# 			if = {
+# 				limit = {
+# 					3710 = { is_empty = yes }
+# 				}
+# 				3710 = {
+# 					add_siberian_construction = 10
+# 				}
+# 			}
 # 		} 
 # 	}
 
 # 	vn_aan_conquer_abkhazia = {
-# 		icon = spoils_of_war
+# 		icon = mission_spoils_of_war
 # 		position = 5
 # 		required_missions = { vn_aan_conquer_west_circassia } 
 # 		provinces_to_highlight = {  } 
@@ -611,11 +801,11 @@
 # 	}
 
 # 	vn_aan_caucasian_hegemony = {
-# 		icon = mission_fort
+# 		icon = mission_protect_albania
 # 		position = 6
 # 		required_missions = {
 # 			vn_aan_conquer_abkhazia
-# 			vn_aan_conquer_shirvan
+# 			vn_aan_conquer_ganja
 # 			vn_aan_conquer_east_georgia
 # 		}
 # 		provinces_to_highlight = {
@@ -631,6 +821,8 @@
 # 		} 
 
 # 		effect = {
+# 			set_country_flag = has_overriden_name_flag
+# 			override_country_name = IRYSTON
 # 			add_country_modifier = {
 # 				name = aan_caucasian_hegemony_mission
 # 				duration = -1
@@ -680,12 +872,15 @@
 
 # 		effect = {
 # 			add_army_tradition_or_mil_power = { amount = 10 }
+# 			custom_tooltip = " "
 # 			if = {
 # 				limit = {
 # 					uses_doom = yes
 # 				}
-# 				custom_tooltip = " "
 # 				add_doom = -5
+# 			}
+# 			else = {
+# 				add_mil_power = 25
 # 			}
 # 		} 
 # 	}
@@ -699,6 +894,7 @@
 # 		} 
 # 		provinces_to_highlight = {
 # 			OR = {
+# 				province_id = 6231
 # 				area = derbent_area
 # 				area = lekia_area
 # 			}
@@ -710,6 +906,7 @@
 # 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 # 				value = 12
 # 				OR = {
+# 					province_id = 6231
 # 					area = derbent_area
 # 					area = lekia_area
 # 				}
@@ -726,48 +923,48 @@
 # 		} 
 # 	}
 
-# 	vn_aan_conquer_lezgin = {
-# 		icon = per_create_the_ghulams
-# 		position = 3
-# 		required_missions = {
-# 			vn_aan_conquer_chechnya
-# 			vn_aan_conquer_khazaria
-# 		}
-# 		provinces_to_highlight = {
-# 			area = chechnya_area
-# 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+# 	# vn_aan_conquer_lezgin = {
+# 	# 	icon = per_create_the_ghulams
+# 	# 	position = 3
+# 	# 	required_missions = {
+# 	# 		vn_aan_conquer_chechnya
+# 	# 		vn_aan_conquer_khazaria
+# 	# 	}
+# 	# 	provinces_to_highlight = {
+# 	# 		area = chechnya_area
+# 	# 		NOT = { country_or_non_sovereign_subject_holds = ROOT }
 
 			
-# 		} 
+# 	# 	} 
 
-# 		trigger = {
-# 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-# 				value = 6
-# 				area = chechnya_area
-# 			}
+# 	# 	trigger = {
+# 	# 		num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+# 	# 			value = 6
+# 	# 			area = chechnya_area
+# 	# 		}
 
 			
-# 		} 
+# 	# 	} 
 
-# 		effect = {
-# 			if = {
-# 				limit = {
-# 					has_government_mechanic = blood_gathering_mechanic
-# 				}
-# 				add_government_power = {
-# 					mechanic_type = blood_gathering_mechanic
-# 					power_type = blood
-# 					value = 10
-# 				}
-# 			}
-# 			#event
-# 		} 
-# 	}
+# 	# 	effect = {
+# 	# 		if = {
+# 	# 			limit = {
+# 	# 				has_government_mechanic = blood_gathering_mechanic
+# 	# 			}
+# 	# 			add_government_power = {
+# 	# 				mechanic_type = blood_gathering_mechanic
+# 	# 				power_type = blood
+# 	# 				value = 10
+# 	# 			}
+# 	# 		}
+# 	# 		#event
+# 	# 	} 
+# 	# }
 
 # 	vn_aan_conquer_shirvan = {
-# 		icon = per_reform_our_defenses
-# 		position = 5
-# 		required_missions = { vn_aan_conquer_lezgin } 
+# 		icon = mission_tribe_management
+# 		position = 4
+# 		required_missions = { vn_aan_conquer_derbent } 
 # 		provinces_to_highlight = {
 # 			OR = {
 # 				area = shirvan_area
@@ -788,10 +985,38 @@
 # 		} 
 
 # 		effect = {
+			
+
 # 			6358 = {
 # 				add_or_upgrade_production_building = yes
 # 			}
 # 		} 
+# 	}
+
+# 	vn_aan_conquer_ganja = {
+# 		icon = mission_restore_rule_over_mysore
+# 		position = 5
+# 		required_missions = { vn_aan_conquer_shirvan } 
+# 		provinces_to_highlight = {
+# 			OR = {
+# 				area = ganja_area
+# 				area = khachen_area
+# 			}
+# 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+# 		} 
+
+# 		trigger = {
+# 			3577 = { country_or_non_sovereign_subject_holds = ROOT }
+# 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+# 				value = 10
+# 				OR = {
+# 					area = ganja_area
+# 					area = khachen_area
+# 				}
+# 			}
+# 		} 
+
+# 		effect = {  } 
 # 	}
 # }
 # vn_aan_missions_5_a = {
@@ -812,32 +1037,30 @@
 # 				limit = { has_dlc = "Art of War" }
 # 				num_of_war_reparations = 3
 # 			}
+# 			else = {
+# 				share_of_starting_income = 1.25
+# 			}
 # 			num_of_subjects = 3
 # 		} 
 
 # 		effect = {
-
+# 			if = {
+# 				limit = { has_dlc = "Winds of Change" }
+# 				custom_tooltip = AZT_SUCCESSFUL_TRIBUTES_GRANT_NOBILITY_LOYALTY
+# 				set_country_flag = azt_imperial_tributes_flag
+# 				custom_tooltip = " "
+# 				custom_tooltip = AZT_NOBILITY_PRIMACY_GRANTS_TRIBUTARY_BONUSES
+# 			}
+# 			else = {
+				
+# 			}
 # 		} 
-# 	}
-
-	
-
-# 	vn_aan_conquer_ganja = {
-# 		icon = mission_restore_rule_over_mysore
-# 		position = 5
-# 		required_missions = { vn_aan_conquer_derbent } 
-# 		provinces_to_highlight = {  } 
-
-# 		trigger = {  } 
-
-# 		effect = {  } 
 # 	}
 
 # 	vn_aan_raid_baghdad = {
 # 		icon = mission_cradle_of_civilization
 # 		position = 6
 # 		required_missions = {
-# 			vn_aan_conquer_shirvan
 # 			vn_aan_conquer_ganja
 # 		}
 # 		provinces_to_highlight = {
@@ -856,16 +1079,17 @@
 # 				first_custom_tooltip = vn_complete_by_occupation
 # 				first_limit = "
 # 					controls = 6301
+# 					NOT = { owns = 6301 }
 # 				"
 # 				first_effect = "
+# 					add_country_modifier = {
+# 						name = aan_raid_baghdad_missions
+# 						duration = 9125
+# 					}
 # 					45 = {
 # 						add_loot_from_rich_province_general_effect = {
 # 							LOOTER = ROOT
 # 						}
-# 					}
-# 					add_country_modifier = {
-# 						name = aan_raid_baghdad_missions
-# 						duration = 9125
 # 					}
 # 				"
 # 				second_custom_tooltip = vn_complete_by_conquest
@@ -873,9 +1097,13 @@
 # 					6301 = { country_or_non_sovereign_subject_holds = ROOT }
 # 				"
 # 				second_effect = "
+# 					add_prestige_or_monarch_power = { amount = 25 }
+# 					custom_tooltip = \" \" 
+# 					add_ruler_personality = legendary_conqueror_personality
+# 					custom_tooltip = \" \" 
 # 					add_power_projection = {
 # 						type = mission_rewards_power_projection
-# 						amount = 50
+# 						amount = 25
 # 					}
 # 				"
 # 			}
@@ -941,7 +1169,7 @@
 # 		} 
 # 	}
 # 	vn_aan_caucasian_tea = {
-# 		icon = mission_riches_of_golconda
+# 		icon = mission_wine_monopolies
 # 		position = 7
 # 		required_missions = {
 			
@@ -972,7 +1200,7 @@
 # 	}
 
 # 	vn_aan_tea_monopoly = {
-# 		icon = yem_coffee
+# 		icon = mission_market_place_with_asian_traders
 # 		position = 8
 # 		required_missions = {
 # 			vn_aan_caucasian_tea
@@ -1013,6 +1241,137 @@
 # 	}
 # }
 
+# vn_aan_missions_3_b = {
+# 	slot = 3
+# 	generic = no
+# 	ai = yes
+# 	has_country_shield = yes
+# 	potential = {
+# 		tag = AAN
+# 		NOT = { map_setup = map_setup_random }
+# 	} 
+
+# 	vn_aan_christian_question = {
+# 		icon = mission_hands_praying
+# 		position = 7
+# 		trigger = { 
+			
+# 		} 
+
+# 		effect = {  
+			
+# 		} 
+# 	}
+
+# 	vn_aan_placate_alardy = {
+# 		icon = mjz_for_the_horde
+# 		position = 7
+# 		trigger = { 
+			
+# 		} 
+
+# 		effect = {  
+			
+# 		} 
+# 	}
+
+# 	vn_aan_mount_kazbek = {
+# 		icon = mjz_for_the_horde
+# 		position = 7
+# 		provinces_to_highlight = {  
+# 			province_id = 3612
+# 		} 
+
+# 		trigger = { 
+# 			owns_core_province = 3612
+# 			if = {
+# 				limit = {
+# 					has_dlc = "Leviathan"
+# 				}
+# 				3612 = {
+# 					has_great_project = {
+# 						type = mount_kazbek
+# 						tier = 2
+# 					}
+# 				}
+# 			}
+# 			else = {
+# 				3612 = {
+# 					has_tax_building_trigger = yes
+# 					base_tax = 6
+# 				}
+# 			}
+# 		} 
+
+# 		effect = { 
+# 			if = {
+# 				limit = {
+# 					has_government_mechanic = blood_gathering_mechanic
+# 				}
+# 				add_government_power = {
+# 					mechanic_type = blood_gathering_mechanic
+# 					power_type = blood
+# 					value = 10
+# 				}
+# 				custom_tooltip = " "
+# 			}
+# 			3612 = {
+# 				add_or_upgrade_tax_building =  yes
+# 			}
+# 			add_estate_church_loyalty_effect = yes
+# 		} 
+# 	}
+
+# 	vn_aan_celebrations = {
+# 		icon = mission_patronize_local_gods
+# 		position = 7
+# 		trigger = { 
+			
+# 		} 
+
+# 		effect = {  
+			
+# 		} 
+# 	}
+
+# 	vn_aan_reform_religion = {
+# 		icon = mission_rule_of_the_sun
+# 		position = 7
+# 		trigger = { 
+			
+# 		} 
+
+# 		effect = {  
+			
+# 		} 
+# 	}
+
+# 	vn_aan_temples_for_xwytsau = {
+# 		icon = mission_horde_religion
+# 		position = 7
+# 		provinces_to_highlight = {
+			
+# 		}
+# 		trigger = { 
+# 			num_of_owned_provinces_with = {
+# 				value = 10
+# 				has_tax_building_trigger = yes
+# 				OR = {
+# 					has_terrain = mountain
+# 					AND = {
+# 						NOT = { has_terrain = mountain }
+# 						NOT = { development = 10 }
+# 					}
+# 				}
+# 			}
+# 		} 
+
+# 		effect = {  
+			
+# 		} 
+# 	}
+# }
+
 # vn_aan_missions_5_b = {
 # 	slot = 5
 # 	generic = no
@@ -1023,8 +1382,8 @@
 # 		NOT = { map_setup = map_setup_random }
 # 	} 
 
-# 	vn_aan_wolfes = {
-# 		icon = mjz_for_the_horde
+# 	vn_aan_wolves = {
+# 		icon = mission_tribal_wargames
 # 		position = 7
 # 		trigger = { 
 # 			num_of_battles = { amount = 15 }
@@ -1044,10 +1403,10 @@
 # 		} 
 # 	}
 # 	vn_aan_parthian_shot = {
-# 		icon = mjz_for_the_horde
+# 		icon = per_butcher_black_sheep
 # 		position = 7
 # 		required_missions = {
-# 			vn_aan_wolfes
+# 			vn_aan_wolves
 # 		}
 # 		trigger = { 
 # 			num_of_battles = { amount = 50 }
@@ -1080,7 +1439,7 @@
 # 		} 
 # 	}
 # 	vn_aan_blacksmithing = {
-# 		icon = mission_oirat
+# 		icon = mission_iron_and_copper
 # 		position = 7
 # 		required_missions = {
 			
@@ -1098,7 +1457,7 @@
 # 		} 
 # 	}
 # 	vn_aan_sarmatian_legacy = {
-# 		icon = mission_oirat
+# 		icon = mission_hunting
 # 		position = 7
 # 		required_missions = {
 			
@@ -1113,7 +1472,7 @@
 # 		} 
 # 	}
 # 	vn_aan_asud_regiments = {
-# 		icon = mission_oirat
+# 		icon = mjz_for_the_horde
 # 		position = 7
 # 		required_missions = {
 			

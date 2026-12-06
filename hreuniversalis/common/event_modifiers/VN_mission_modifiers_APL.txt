@@ -183,5 +183,9 @@ apl_richest_man_mission = {
 	
 }
 apl_burghers_mission = {
-	
+	mercantilism_cost = -0.1
+}
+apl_conquer_egypt_mission = {
+	global_foreign_trade_power = 0.15
+	light_ship_cost = -0.1
 }

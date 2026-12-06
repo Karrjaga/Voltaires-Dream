@@ -1188,13 +1188,11 @@
 # 		} 
 
 # 		effect = {
-# 			add_years_of_owned_provinces_production_income = {
-# 				years = 10
-# 				trigger = {
-# 					has_province_modifier = granary_of_the_mediterranean
-# 				}
-# 				custom_tooltip = FROM_GRANARIES_OF_THE_MEDITERRANEAN
+# 			add_country_modifier = {
+# 				name = apl_conquer_egypt_mission
+# 				duration = 9125
 # 			}
+# 			add_mercantilism_or_monarch_power = { amount = 2 }
 # 		}
 # 	}
 # }
@@ -1364,6 +1362,14 @@
 
 # 		effect = {
 # 			add_prestige_or_monarch_power = { amount = 25 }
+# 			custom_tooltip = " "
+# 			cyprus_area = {
+# 				limit = {
+# 					NOT = { is_permanent_claim = ROOT }
+# 					NOT = { is_core = ROOT	}
+# 				}
+# 				add_permanent_claim = ROOT
+# 			}
 # 			custom_tooltip = " "
 # 			add_country_modifier = {
 # 				name = apl_conquer_greece_mission
