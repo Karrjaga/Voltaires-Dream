@@ -376,7 +376,7 @@ country_decisions = {
 			adm_tech = 40
 			#has_issue_unlocked_tooltip = {
 			#	issue = english_french_act_of_union
-			}
+			#}
 			#has_active_debate = no
 			is_free_or_tributary_trigger = yes
 			is_nomad = no
